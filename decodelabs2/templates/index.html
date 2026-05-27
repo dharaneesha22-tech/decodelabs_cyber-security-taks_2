@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Cyber Encryption Suite</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="container">
+
+    <h1>CYBER ENCRYPTION SUITE</h1>
+
+    <div class="card">
+
+        <form method="POST">
+
+            <textarea
+            name="text"
+            placeholder="Enter Secret Message"></textarea>
+
+            <input
+            type="password"
+            name="password"
+            placeholder="Enter Secret Key"
+            required>
+
+            <div class="strength">
+                {{ strength }}
+            </div>
+
+            <button
+            name="action"
+            value="encrypt">
+            ENCRYPT
+            </button>
+
+            <button
+            name="action"
+            value="decrypt">
+            DECRYPT
+            </button>
+
+        </form>
+
+        {% if result %}
+
+        <div class="result">
+
+            <h2>OUTPUT</h2>
+
+            <p id="outputText">{{ result }}</p>
+
+            <button onclick="copyText()">
+                COPY OUTPUT
+            </button>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <h1>ENCRYPTION HISTORY</h1>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Original</th>
+            <th>Encrypted</th>
+            <th>Decrypted</th>
+            <th>Time</th>
+        </tr>
+
+        {% for row in rows %}
+
+        <tr>
+
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] }}</td>
+            <td>{{ row[4] }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
